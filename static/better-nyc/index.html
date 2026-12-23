@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ideas for a Better NYC — rail3.github.io</title>
+  <meta name="description" content="A clean, minimal list of practical ideas that can make New York City better." />
+  <style>
+    :root {
+      --bg: #ffffff;
+      --fg: #111111;
+      --muted: #666666;
+      --border: #e5e5e5;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #111111;
+        --fg: #f2f2f2;
+        --muted: #9a9a9a;
+        --border: #262626;
+      }
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      background-color: var(--bg);
+      color: var(--fg);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Helvetica Neue", Helvetica, Arial, sans-serif;
+      font-size: 16px;
+      line-height: 1.6;
+      background-color: var(--bg);
+      color: var(--fg);
+    }
+
+    .container {
+      max-width: 42rem;
+      margin: 0 auto;
+      padding: 3rem 1.25rem 5rem;
+    }
+
+    @media (min-width: 640px) {
+      .container {
+        padding: 4.5rem 2rem 6rem;
+      }
+    }
+
+    .back-link {
+      display: inline-block;
+      margin-bottom: 2.25rem;
+      font-size: 0.8125rem;
+      color: var(--muted);
+      text-decoration: none;
+      transition: color 0.15s ease;
+    }
+
+    .back-link:hover {
+      color: var(--fg);
+    }
+
+    header {
+      padding-bottom: 2rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .eyebrow {
+      margin: 0;
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    h1 {
+      margin: 0.625rem 0 0;
+      font-size: 2rem;
+      font-weight: 600;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+    }
+
+    @media (min-width: 640px) {
+      h1 {
+        font-size: 2.375rem;
+      }
+    }
+
+    .subtitle {
+      margin: 0.875rem 0 0;
+      max-width: 34rem;
+      font-size: 1rem;
+      line-height: 1.6;
+      color: var(--muted);
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 0.875rem 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .category-list {
+      display: flex;
+      align-items: center;
+      gap: 1.25rem;
+      overflow-x: auto;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+
+    .category-list::-webkit-scrollbar {
+      display: none;
+    }
+
+    .cat-btn {
+      appearance: none;
+      background: none;
+      border: 0;
+      padding: 0.25rem 0;
+      font-family: inherit;
+      font-size: 0.8125rem;
+      color: var(--muted);
+      white-space: nowrap;
+      cursor: pointer;
+      transition: color 0.15s ease;
+    }
+
+    .cat-btn:hover {
+      color: var(--fg);
+    }
+
+    .cat-btn.active {
+      color: var(--fg);
+      font-weight: 600;
+      text-decoration: underline;
+      text-underline-offset: 0.5rem;
+      text-decoration-thickness: 2px;
+    }
+
+    .count {
+      font-size: 0.75rem;
+      font-variant-numeric: tabular-nums;
+      color: var(--muted);
+      flex-shrink: 0;
+    }
+
+    ol.idea-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .idea-item {
+      display: grid;
+      grid-template-columns: 2.25rem 1fr;
+      column-gap: 1rem;
+      align-items: baseline;
+      padding: 1.25rem 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .idea-num {
+      font-size: 0.75rem;
+      font-weight: 500;
+      font-variant-numeric: tabular-nums;
+      color: var(--muted);
+    }
+
+    .idea-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      column-gap: 1rem;
+      row-gap: 0.25rem;
+    }
+
+    .idea-title {
+      margin: 0;
+      font-size: 1.0625rem;
+      font-weight: 500;
+      letter-spacing: -0.015em;
+      line-height: 1.4;
+      color: var(--fg);
+    }
+
+    .idea-cat {
+      font-size: 0.75rem;
+      color: var(--muted);
+      flex-shrink: 0;
+    }
+
+    .idea-desc {
+      margin: 0.5rem 0 0;
+      font-size: 0.9375rem;
+      line-height: 1.6;
+      color: var(--muted);
+    }
+
+    footer {
+      margin-top: 3rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <a class="back-link" href="/">&larr; rail3.github.io</a>
+
+    <header>
+      <p class="eyebrow">New York City</p>
+      <h1>Ideas for a Better NYC</h1>
+      <p class="subtitle">
+        A straightforward list of practical changes that can make New York City better.
+      </p>
+    </header>
+
+    <nav aria-label="Filter by topic">
+      <div id="category-nav" class="category-list"></div>
+      <span id="item-count" class="count"></span>
+    </nav>
+
+    <main>
+      <ol id="idea-list" class="idea-list"></ol>
+    </main>
+
+    <footer>
+      <span>Better NYC</span>
+      <span id="footer-count"></span>
+    </footer>
+  </div>
+
+  <script>
+    const IDEAS = [
+      {
+        id: 1,
+        category: "Transit",
+        title: "Install modern fare gates on the subway, and do it soon",
+        description: ""
+      },
+      {
+        id: 2,
+        category: "Transit",
+        title: "Strengthen subway fare evasion laws to be a felony for repeat offenders, and actually prosecute",
+        description: ""
+      },
+      {
+        id: 3,
+        category: "Transit",
+        title: "Deploy plain-clothes police to enforce fare evasion",
+        description: ""
+      },
+      {
+        id: 4,
+        category: "Sanitation",
+        title: "Containerize curbside trash on every block",
+        description: ""
+      },
+      {
+        id: 5,
+        category: "Streets",
+        title: "Daylight every crosswalk in the city",
+        description: ""
+      },
+      {
+        id: 6,
+        category: "Streets",
+        title: "Many more speed cameras",
+        description: ""
+      },
+      {
+        id: 7,
+        category: "Streets",
+        title: "Enforce \"Don't block the box\"",
+        description: ""
+      },
+      {
+        id: 8,
+        category: "Streets",
+        title: "Install many more noise cameras",
+        description: ""
+      },
+      {
+        id: 9,
+        category: "Streets",
+        title: "Crack down on obscured or fake license plates",
+        description: ""
+      },
+      {
+        id: 10,
+        category: "Transit",
+        title: "More bus lanes — enforced with cameras",
+        description: ""
+      },
+      {
+        id: 11,
+        category: "Transit",
+        title: "More busways — similar to 14th Street",
+        description: ""
+      }
+    ];
+
+    const CATEGORIES = ["All", "Transit", "Streets", "Sanitation"];
+    let activeCategory = "All";
+
+    const navEl = document.getElementById("category-nav");
+    const listEl = document.getElementById("idea-list");
+    const countEl = document.getElementById("item-count");
+    const footerCountEl = document.getElementById("footer-count");
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function renderNav() {
+      navEl.innerHTML = CATEGORIES.map(cat => `
+        <button
+          type="button"
+          class="cat-btn${cat === activeCategory ? " active" : ""}"
+          data-category="${cat}"
+        >${cat}</button>
+      `).join("");
+
+      navEl.querySelectorAll(".cat-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          activeCategory = btn.dataset.category;
+          render();
+        });
+      });
+    }
+
+    function renderList() {
+      const visible = activeCategory === "All"
+        ? IDEAS
+        : IDEAS.filter(item => item.category === activeCategory);
+
+      countEl.textContent = `${visible.length} ${visible.length === 1 ? "idea" : "ideas"}`;
+      footerCountEl.textContent = `${IDEAS.length} ideas`;
+
+      listEl.innerHTML = visible.map(item => {
+        const num = String(item.id).padStart(2, "0");
+        const descHtml = item.description
+          ? `<p class="idea-desc">${escapeHtml(item.description)}</p>`
+          : "";
+        return `
+          <li class="idea-item">
+            <span class="idea-num">${num}</span>
+            <div>
+              <div class="idea-head">
+                <h2 class="idea-title">${escapeHtml(item.title)}</h2>
+                <span class="idea-cat">${escapeHtml(item.category)}</span>
+              </div>
+              ${descHtml}
+            </div>
+          </li>
+        `;
+      }).join("");
+    }
+
+    function render() {
+      renderNav();
+      renderList();
+    }
+
+    render();
+  </script>
+</body>
+</html>
